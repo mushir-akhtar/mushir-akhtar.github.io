@@ -8,75 +8,113 @@ description: "My research lies at the intersection of optimization, efficient le
 <div class="research">
   <div class="contents research-nav" aria-label="Research topics" role="navigation">
     <a href="#diagnosis">Industrial AI</a>
-    <a href="#vision">Medical VLMs</a>
-    <a href="#sage">Conformal prediction</a>
-    <a href="#robustness">Robust learning</a>
-    <a href="#networks">Random features</a>
+    <a href="#vision">Vision–Language Models</a>
+    <a href="#sage">Trustworthy AI</a>
+    <a href="#robustness">Statistical Learning</a>
+    <a href="#networks">Random Features</a>
   </div>
   <section class="research-section" id="diagnosis" aria-labelledby="diagnosis-title">
     <div class="study">
       <header>
-        <span class="label">Ongoing work at HBKU</span>
-        <h2 id="diagnosis-title">Fault detection and diagnosis</h2>
-        <ul class="sources" aria-label="Related work"><li><a href="/publications/#J19">Photovoltaic fault isolation</a><span>Manuscript under review</span></li></ul>
+        <h2 id="diagnosis-title">Fault Detection and Diagnosis</h2>
+        <p class="focus">Trustworthy and Uncertainty-Aware Foundation Models for Industrial Time Series</p>
       </header>
       <div class="prose">
-        <p>A sudden drop in the power output of a photovoltaic plant could indicate an electrical fault. A passing cloud can produce a similar signal. The distinction depends in part on what the irradiance sensor recorded at the same time.</p>
-        <p>At HBKU, we are developing a <strong>foundation model for industrial time series</strong>. Can the model recognize a fault when a machine runs at a load or speed absent from the training data?</p>
-        <p>A correct diagnosis can still cite the wrong sensor as evidence. I want the model to identify which readings support its diagnosis and when the relevant changes occurred. A central part of this work is to estimate confidence in the diagnosis and in its explanation separately.</p>
+        <h3 class="question">Can a model diagnose a fault when a machine runs at an unfamiliar load?</h3>
+        <p>Industrial systems operate under varying loads, environmental conditions, and operational regimes. Changes in these conditions can produce sensor patterns that closely resemble those of equipment faults, making reliable fault detection and diagnosis particularly challenging.</p>
+        <p>My current research focuses on developing <strong>trustworthy, uncertainty-aware foundation models for multivariate industrial time series</strong>. The objective is to learn transferable representations of temporal dynamics and relationships among sensor measurements that generalize across industrial systems and operating conditions, particularly when labeled fault data are scarce.</p>
+      </div>
+      <div class="related">
+        <span class="label">Related work</span>
+        <ul class="sources" aria-label="Related work">
+          <li><a href="/publications/#J19">Photovoltaic fault isolation</a><span>Under review</span></li>
+        </ul>
       </div>
     </div>
     <figure class="instrument" id="solar-example">
       <figcaption>
-        <span class="label">Illustration · Simulated signals</span>
-        <h3>Interpreting a drop in solar power</h3>
-        <p>The power trace stays fixed.<span class="switch-hint"> Switch between steady and falling irradiance to see what each reading tells us about the drop in output.</span></p>
-        <fieldset class="condition">
-          <legend>Solar irradiance</legend>
-          <label><input name="sun" type="radio" value="steady" checked> Steady</label>
-          <label><input name="sun" type="radio" value="falling"> Falling</label>
+        <span class="label">Simulated time series</span>
+        <h3>Distinguishing equipment faults from changes in operating conditions</h3>
+        <p>A solar plant’s power output drops by 30%. Could a change in sunlight explain the drop?</p>
+        <fieldset class="condition" hidden>
+          <legend>Irradiance readings during the drop</legend>
+          <div class="sun-options">
+            <label><input name="sun" type="radio" value="falling" checked><span>Falling</span></label>
+            <label><input name="sun" type="radio" value="steady"><span>Steady</span></label>
+            <label><input name="sun" type="radio" value="missing"><span>Missing</span></label>
+          </div>
         </fieldset>
       </figcaption>
-      <div class="trace">
-        <svg viewBox="0 0 460 178" role="img" aria-labelledby="pv-title pv-desc">
-          <title id="pv-title">Solar power and irradiance over time</title>
-          <desc id="pv-desc">Power falls as solar irradiance remains steady.</desc>
-          <g fill="none" stroke="var(--stroke)" stroke-width="0.8">
-            <path d="M4 66H455M4 144H455"/>
-            <path d="M68 26V144M144 26V144M220 26V144M296 26V144M372 26V144M448 26V144" stroke-dasharray="2 4"/>
-          </g>
-          <rect x="216" y="25" width="238" height="119" fill="var(--wine)" opacity=".045"/>
-          <path d="M216 25V144" stroke="var(--wine)" opacity=".55" stroke-dasharray="4 4"/>
-          <g fill="var(--copy)" font-size="14" font-weight="550">
-            <text x="4" y="16" fill="var(--wine)">Power output</text><text x="4" y="94" fill="var(--teal)">Solar irradiance</text>
-            <text x="453" y="167" text-anchor="end">Time →</text>
-          </g>
-          <g fill="none" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
-            <path stroke="var(--wine)" d="M5 35 39 36 58 34 76 35 113 36 159 35 180 34 206 36 216 35 227 54 245 55 262 54 308 56 320 55 351 56 397 54 433 55 453 54"/>
-            <path id="sunlight" stroke="var(--teal)" d="M5 113 42 114 66 112 110 113 140 114 177 112 203 113 216 113 230 114 258 113 289 112 350 114 397 113 451 114"/>
-          </g>
+      <div class="trace" role="img" aria-labelledby="pv-title" aria-describedby="pv-desc">
+        <span class="visually-hidden" id="pv-title">Simulated solar power and irradiance over eight minutes</span>
+        <span class="visually-hidden" id="pv-desc">At minute four, power falls from 100 to 70 kilowatts. <span data-sun="falling">Irradiance falls from 800 to 560 watts per square meter.</span><span data-sun="steady" hidden>Irradiance stays near 800 watts per square meter.</span><span data-sun="missing" hidden>Irradiance was 800 watts per square meter before the drop. No readings are available after it.</span></span>
+        <div class="trace-label"><strong>Power output</strong><span>100 → 70 kW</span></div>
+        <svg viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <g id="pv-grid">
+              <path d="M0 14H480 M0 58H480 M120 0V74 M360 0V74" stroke="var(--stroke)" stroke-dasharray="2 4"/>
+              <path d="M240 0V74" stroke="var(--muted)" stroke-dasharray="4 4"/>
+            </g>
+          </defs>
+          <use href="#pv-grid"/>
+          <path class="signal" d="M0 14 18 13 34 15 51 14 71 16 88 14 106 13 121 14 139 12 162 15 180 14 201 15 222 13 240 14 247 35 257 57 273 59 286 58 301 56 319 58 340 57 360 59 376 57 399 59 413 58 434 57 454 59 470 58 480 58"/>
         </svg>
-        <p id="interpretation" aria-live="polite">Irradiance is steady. The drop in power warrants investigation, but these two signals cannot identify a faulty component.</p>
+        <div class="trace-label"><strong>Solar irradiance</strong>
+          <span data-sun="falling">800 → 560 W/m²</span>
+          <span data-sun="steady" hidden>≈ 800 W/m²</span>
+          <span data-sun="missing" hidden>Last reading 800 W/m²</span>
+        </div>
+        <div class="irradiance-plot">
+          <svg viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true">
+            <use href="#pv-grid"/>
+            <path class="signal" d="M0 14 18 15 38 13 56 14 74 15 91 13 112 14 131 13 146 14 168 16 186 14 204 13 225 15 240 14"/>
+            <path class="signal" data-sun="falling" d="M240 14 248 38 256 58 271 59 289 57 307 58 323 57 338 59 357 58 376 59 393 57 412 58 435 59 454 57 470 59 480 58"/>
+            <path class="signal" data-sun="steady" hidden d="M240 14 258 13 277 15 297 14 312 13 330 14 353 15 373 13 391 14 409 15 430 13 445 14 464 15 480 14"/>
+          </svg>
+          <div class="reading-gap" data-sun="missing" hidden><span>No readings</span></div>
+        </div>
+        <div class="trace-time"><span>0 min</span><span>2 min</span><span>4 min</span><span>6 min</span><span>8 min</span></div>
+      </div>
+      <div id="interpretation" role="status" aria-atomic="true">
+        <p data-sun="falling"><strong>Consistent with reduced sunlight</strong> The 30% fall in sunlight matches the power loss. A passing cloud could explain both changes, but a fault is still possible.</p>
+        <p data-sun="steady" aria-hidden="true"><strong>Possible equipment fault</strong> Power falls despite steady irradiance. Check for a fault and for any limit the grid operator placed on output.</p>
+        <p data-sun="missing" aria-hidden="true"><strong>Insufficient evidence</strong> With no irradiance readings after minute four, the power trace alone cannot distinguish a passing cloud from a fault.</p>
       </div>
     </figure>
+    <details class="research-note">
+      <summary>How can we assess the reliability of a model’s explanation? <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></summary>
+      <div class="prose">
+        <p>A central question in my research is whether a model can arrive at the correct diagnosis for the wrong reasons. I am particularly interested in developing models that identify the sensor measurements and temporal patterns supporting a diagnosis, explain how these observations lead to a particular conclusion, and quantify uncertainty in both the diagnosis and its underlying reasoning.</p>
+        <p>Ultimately, the goal is to enable industrial AI systems to recognize the limits of their knowledge and communicate when the available evidence is insufficient to support a reliable diagnosis.</p>
+      </div>
+    </details>
   </section>
   <section class="research-section" id="vision" aria-labelledby="vision-title">
     <div class="study">
       <header>
-        <span class="label">Multimodal learning</span>
-        <h2 id="vision-title">Medical vision–language models</h2>
-        <ul class="sources" aria-label="Related work"><li><a href="/publications/#J18">Tuberculosis screening</a><span>Preprint · 2026</span></li><li><a href="/publications/#C18">CALCoDe</a><span>Preprint · 2026</span></li></ul>
+        <h2 id="vision-title">Vision–Language Models</h2>
+        <p class="focus">Efficient Inference, Adaptive Routing, and Reliability</p>
       </header>
       <div class="prose">
-        <p>Can a vision–language model distinguish tuberculosis from other lung conditions on a chest radiograph? In our study of tuberculosis screening, we compared the same 164 images labeled positive for tuberculosis with three groups of negative images from VinDr-CXR.</p>
-        <p>With the model and prompt held fixed, MedSigLIP’s area under the ROC curve (AUROC) fell from <strong>0.918</strong> against images with no reported finding to <strong>0.331</strong> against images labeled as pneumonia. In the latter comparison, the model tended to rank the pneumonia images higher for tuberculosis.</p>
+        <h3 class="question">When is one vision–language model enough?</h3>
+        <p>I study how to reduce the cost of inference with vision–language models (VLMs) while keeping their predictions reliable. In an ensemble, the key decision is whether another model is worth running for a given image.</p>
+        <p>In our <a href="https://arxiv.org/pdf/2610.23864#page=5">SAGE-CP study</a>, we compare the scores of the two most likely labels. If the gap is small, we consult another model. Across ten benchmarks, this strategy used <strong>70.6% fewer model calls</strong> than running all four models on every image.</p>
+        <p>I also test how sensitive VLMs are to changes in prompts and test data. In one study, we asked whether a chest X-ray model could distinguish tuberculosis from other lung conditions.</p>
+      </div>
+      <div class="related">
+        <span class="label">Related work</span>
+        <ul class="sources" aria-label="Related work">
+          <li><a href="/publications/#sage-cp">SAGE-CP</a><span>Preprint · 2026</span></li>
+          <li><a href="/publications/#J18">Tuberculosis screening</a><span>Preprint · 2026</span></li>
+          <li><a href="/publications/#C18">CALCoDe</a><span>Preprint · 2026</span></li>
+        </ul>
       </div>
     </div>
     <figure class="instrument audit" id="tb-audit">
       <figcaption>
         <span class="label">VinDr-CXR · MedSigLIP</span>
-        <h3>Which images count as negatives?</h3>
-        <p>Each point is an AUROC estimate for the same clinical prompt. The bars show 95% confidence intervals. An AUROC of 0.5 corresponds to chance ranking.</p>
+        <h3>Which X-rays count as negative for tuberculosis?</h3>
+        <p>We kept the model, prompt and 164 tuberculosis cases fixed. MedSigLIP’s AUROC fell from <strong>0.918</strong> to <strong>0.331</strong> when the comparison group changed from patients with no reported finding to patients with pneumonia.</p>
         <a class="article-link" href="https://arxiv.org/pdf/2609.21763#page=14">TB screening, Table 10 <svg class="ico" aria-hidden="true"><use href="#ext"/></svg></a>
       </figcaption>
       <div class="audit-chart">
@@ -97,32 +135,41 @@ description: "My research lies at the intersection of optimization, efficient le
         </div>
         <div class="scale" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
       </div>
+      <p class="method-note">Dots show the area under the ROC curve (AUROC). Lines show 95% confidence intervals. Below 0.5, the model tends to rank the controls above tuberculosis cases.</p>
     </figure>
-    <div class="study note">
-      <h3>How many labels remain?</h3>
+    <details class="research-note">
+      <summary>Can a prediction set include the right answer and still be unhelpful? <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></summary>
       <div class="prose">
-        <p>In a separate study of skin lesions, M. Tanveer and I developed <a href="https://arxiv.org/pdf/2607.28696#page=9">CALCoDe</a> to improve coverage for classes that a model often misses. On PAD-UFES-20, the prediction set included the correct label in 99.9% of accepted cases. Yet it contained <strong>4.99 of the five possible labels</strong> on average, and the method deferred 32.1% of cases. These figures are averages across four models. Even at this level of coverage, the sets ruled out almost none of the candidate labels.</p>
+        <p>A prediction set lists the labels a model considers plausible. In our work on <a href="https://arxiv.org/pdf/2607.28696#page=9">CALCoDe</a>, M. Tanveer and I studied skin conditions that a model often misses. On PAD-UFES-20, our method deferred 32.1% of cases. Among the cases it accepted, the set contained the correct label 99.9% of the time.</p>
+        <p>Those sets contained <strong>4.99 of the five possible labels</strong> on average. The high coverage left almost every possibility open. These figures are averages across four vision–language models.</p>
       </div>
-    </div>
+    </details>
   </section>
   <section class="research-section" id="sage" aria-labelledby="sage-title">
     <div class="study">
       <header>
-        <span class="label">Trustworthy AI</span>
-        <h2 id="sage-title">Conformal prediction for adaptive inference</h2>
-        <ul class="sources" aria-label="Related work"><li><a href="/publications/#sage-cp">SAGE-CP</a><span>Preprint · 2026</span></li></ul>
+        <h2 id="sage-title">Trustworthy and Explainable AI</h2>
+        <p class="focus">Uncertainty Quantification, Conformal Prediction, and Reliable Explanations</p>
       </header>
       <div class="prose">
-        <p>An adaptive ensemble can stop after the first vision–language model or consult additional models. Across ten benchmarks, this routing policy used <strong>70.6% fewer model calls</strong> than running all four models on every image. The challenge is to maintain reliable predictions on both routes.</p>
-        <p>We measured coverage, the fraction of images for which the prediction set contains the correct label. On Food-101, a single calibration threshold gave 90.0% coverage overall but only 31.5% on the less reliable route.</p>
-        <p>In <strong>SAGE-CP</strong>, M. Tanveer and I learned a routing policy on separate development data, fixed it and calibrated a threshold for each route. On Food-101, coverage on the weaker route rose to 89.0%. Across the ten benchmarks, the lower of the two coverage rates improved on eight and fell slightly on EuroSAT and FGVC-Aircraft.</p>
+        <h3 class="question">Can a model meet a 90% coverage target and miss an entire group?</h3>
+        <p>A classifier can return a set of plausible labels for each image. <strong>Coverage</strong> measures how often the set includes the correct label. Imagine 90 images stop after one model and ten go to a second. The system can miss every case in the second group and still achieve 90% coverage overall.</p>
+        <p>In <strong>SAGE-CP</strong>, M. Tanveer and I use conformal prediction to calibrate these two routes separately. On Food-101, replacing a single threshold with one per route raised coverage on the weaker route from <strong>31.5% to 89.0%</strong> without extra model calls.</p>
+        <p>A separate question is whether the evidence supports an answer. In <a href="/publications/#C16">ClaimScope</a>, I test whether a model that rejects a mathematical claim can supply a valid counterexample. In <a href="#diagnosis">fault diagnosis</a>, I study which sensor readings support the model’s explanation.</p>
+      </div>
+      <div class="related">
+        <span class="label">Related work</span>
+        <ul class="sources" aria-label="Related work">
+          <li><a href="/publications/#sage-cp">SAGE-CP</a><span>Preprint · 2026</span></li>
+          <li><a href="/publications/#C16">ClaimScope</a><span>MATH-AI Workshop at NeurIPS · 2026</span></li>
+        </ul>
       </div>
     </div>
     <figure class="finding" id="route-results">
       <figcaption class="figure-head">
         <div>
           <span class="label">SAGE-CP · 90% target coverage</span>
-          <h3>Overall and worst-route coverage</h3>
+          <h3>Coverage across inference routes</h3>
         </div>
         <label class="benchmark-picker" for="benchmark">Dataset
           <select id="benchmark">
@@ -153,27 +200,37 @@ description: "My research lies at the intersection of optimization, efficient le
         </div>
       </div>
       <p id="route-summary" aria-live="polite">Both methods averaged <strong>1.177 model calls per image</strong>. The mean prediction set contained 1.893 labels with a single threshold and 2.212 with SAGE-CP.</p>
-      <p class="method-note">The two methods use identical model scores and routing decisions. Results average five splits per dataset. The cross-dataset mean gives each benchmark equal weight.</p>
+      <p class="method-note">Both methods use the same scores and routing decisions. Results average five splits per dataset. Each dataset contributes equally to the mean.</p>
       <a class="article-link" href="https://arxiv.org/pdf/2610.23864#page=9">SAGE-CP, Table 2 <svg class="ico" aria-hidden="true"><use href="#ext"/></svg></a>
     </figure>
-    <div class="study note">
-      <h3>What overall coverage can hide</h3>
+    <details class="research-note">
+      <summary>When does the coverage guarantee hold? <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></summary>
       <div class="prose">
-        <p>Suppose 10% of images take the second route. A system could miss the correct label on every one of those images and still achieve 90% overall coverage. In <a href="https://arxiv.org/pdf/2610.23864#page=4">Proposition 1</a>, we derive the sharp lower bound for a route of any frequency.</p>
-        <p>Once the routing policy is fixed, calibrating each route separately gives a <a href="https://arxiv.org/pdf/2610.23864#page=6">finite-sample coverage guarantee</a> under exchangeability within each route. The observed coverage on a finite test set can still fall below the target.</p>
+        <p>We learn the routing policy on development data and fix it before calibration. If calibration and test examples are exchangeable within each route, separate conformal thresholds give a <a href="https://arxiv.org/pdf/2610.23864#page=6">finite-sample coverage guarantee</a> for each route. Coverage measured on a particular test set can still fall below the target.</p>
+        <p>With a single threshold, the smallest possible coverage for a route depends on how often the model takes it. We derive the <a href="https://arxiv.org/pdf/2610.23864#page=4">sharp lower bound</a> for any route frequency. In our experiments, the weaker route’s coverage improved on eight of ten datasets and fell slightly on EuroSAT and FGVC-Aircraft.</p>
       </div>
-    </div>
+    </details>
   </section>
   <section class="research-section" id="robustness" aria-labelledby="robustness-title">
     <div class="study">
       <header>
-        <span class="label">Statistical learning and optimization</span>
-        <h2 id="robustness-title">Learning from noisy labels</h2>
-        <ul class="sources" aria-label="Related work"><li><a href="/publications/#J1">RoBoSS</a><span>IEEE TPAMI · 2025</span></li><li><a href="/publications/#J2">Wave loss</a><span>Pattern Recognition · 2024</span></li><li><a href="/publications/#J3">HawkEye</a><span>Applied Soft Computing · 2025</span></li><li><a href="/publications/#J17">Barge</a><span>Preprint · 2026</span></li></ul>
+        <h2 id="robustness-title">Statistical Learning and Optimization</h2>
+        <p class="focus">Robust Loss Functions, Kernel Methods, and Sample Weighting</p>
       </header>
       <div class="prose">
-        <p>A single mislabeled example can fall far on the wrong side of a classifier’s decision boundary. Hinge loss grows linearly with the margin shortfall. In my doctoral work with M. Tanveer and Mohd. Arshad, we designed <strong>RoBoSS</strong> so that the loss approaches a finite limit and its slope tends to zero as the shortfall grows.</p>
-        <p>The resulting optimization problem is nonconvex. Because RoBoSS is smooth, we can optimize it with gradient-based methods. We also studied how to limit the effect of outliers in kernel classifiers with <a href="/publications/#J2">Wave loss</a> and in regression with <a href="/publications/#J3">HawkEye</a>.</p>
+        <h3 class="question">How can we reduce the impact of label noise without ignoring rare examples?</h3>
+        <p>A large training error can signal a wrong label or a genuine example from a rare class. Emphasizing rare classes can amplify labeling errors. Giving every difficult example less weight can obscure the rare class itself.</p>
+        <p>During my Ph.D., I developed the <strong>RoBoSS</strong> loss with M. Tanveer and Mohd. Arshad. In a support vector machine, hinge loss grows linearly with the margin shortfall. RoBoSS approaches a finite limit as the shortfall grows. Its smoothness allows us to optimize the nonconvex objective using gradient methods.</p>
+        <p>My work on kernel methods also includes <a href="/publications/#J2">Wave loss</a> for classification and <a href="/publications/#J3">HawkEye</a> for regression.</p>
+      </div>
+      <div class="related">
+        <span class="label">Related work</span>
+        <ul class="sources" aria-label="Related work">
+          <li><a href="/publications/#J1">RoBoSS</a><span>IEEE TPAMI · 2025</span></li>
+          <li><a href="/publications/#J2">Wave loss</a><span>Pattern Recognition · 2024</span></li>
+          <li><a href="/publications/#J3">HawkEye</a><span>Applied Soft Computing · 2025</span></li>
+          <li><a href="/publications/#J17">BARGE</a><span>Preprint · 2026</span></li>
+        </ul>
       </div>
     </div>
     <figure class="instrument loss" id="roboss">
@@ -209,30 +266,40 @@ description: "My research lies at the intersection of optimization, efficient le
         <p id="effect" aria-live="polite">At u = 1, RoBoSS loss is 0.801 and hinge loss is 1.</p>
       </div>
     </figure>
-    <div class="study note">
-      <h3>Label noise in rare classes</h3>
+    <details class="research-note">
+      <summary>How does BARGE handle a potentially mislabeled example? <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></summary>
       <div class="prose">
-        <p>Giving more weight to a rare class can amplify a labeling error in that class. In <a href="https://arxiv.org/abs/2609.16380">Barge</a>, we combined a bounded classification loss with a measure of label reliability that controls how strongly an example is pulled toward its class in the learned representation.</p>
+        <p>In <a href="https://arxiv.org/abs/2609.16380">BARGE</a>, we combine a bounded classification loss with an estimate of how reliable each label is. This estimate controls how strongly training pulls an example toward other members of its assigned class. A doubtful label therefore has less influence on the representation.</p>
       </div>
-    </div>
+    </details>
   </section>
   <section class="research-section" id="networks" aria-labelledby="networks-title">
     <div class="study">
       <header>
-        <span class="label">Random-feature neural networks</span>
-        <h2 id="networks-title">Data-dependent initialization</h2>
-        <ul class="sources" aria-label="Related work"><li><a href="/publications/#C1">CAWI</a><span>AISTATS · 2026</span></li><li><a href="/publications/#J4">XG-RVFL</a><span>Pattern Recognition · 2026</span></li><li><a href="/publications/#C2">Residual-guided networks</a><span>IJCNN · 2026</span></li><li><a href="/publications/#C3">Broad learning with Wave loss</a><span>IJCNN · 2026</span></li></ul>
+        <h2 id="networks-title">Random-Feature Neural Networks</h2>
+        <p class="focus">Backpropagation-Free Learning and Data-Dependent Weight Initialization</p>
       </header>
       <div class="prose">
-        <p>In a randomized neural network, the input weights can stay fixed for the entire training run. Drawing those weights independently ignores how the input variables vary together. I wanted to use that dependence while keeping the output layer easy to fit.</p>
-        <p>In <strong>Copula-Aligned Weight Initialization (CAWI)</strong>, we convert each feature to ranks, fit a copula to capture their dependence, then draw a vector of weights for each hidden unit. We keep the weights fixed and solve for the output layer in closed form, without backpropagation.</p>
+        <h3 class="question">If the hidden weights stay fixed, how should we choose them?</h3>
+        <p>In a randomized neural network, we can sample the weights going into each hidden unit once and solve for the output weights in closed form. This avoids backpropagation, but the initial draw determines which features the output layer can use.</p>
+        <p>I study how the relationships among input variables can guide that initial draw. In <strong>Copula-Aligned Weight Initialization (CAWI)</strong>, we rank the values of each feature and fit a copula, a statistical model of how those ranks vary together.</p>
+        <p>We then sample the weights for each hidden unit jointly, using the dependence learned from the training data. The training objective and solver stay the same.</p>
+      </div>
+      <div class="related">
+        <span class="label">Related work</span>
+        <ul class="sources" aria-label="Related work">
+          <li><a href="/publications/#C1">CAWI</a><span>AISTATS · 2026</span></li>
+          <li><a href="/publications/#J4">XG-RVFL</a><span>Pattern Recognition · 2026</span></li>
+          <li><a href="/publications/#C2">Residual-guided networks</a><span>IJCNN · 2026</span></li>
+          <li><a href="/publications/#C3">Broad learning with Wave loss</a><span>IJCNN · 2026</span></li>
+        </ul>
       </div>
     </div>
     <figure class="finding copula" id="cawi">
       <figcaption>
         <span class="label">CAWI · Synthetic example</span>
-        <h3>How dependence enters the weights</h3>
-        <p>The first plot shows the normalized ranks of two features across 96 observations. In the other two plots, each weight has a uniform marginal distribution on [0, 1]. Sampling the weights jointly from a fitted Gaussian copula preserves the tendency of large values to occur together.</p>
+        <h3>From feature ranks to network weights</h3>
+        <p>In the first plot, high values of one feature tend to occur with high values of the other. Independent sampling loses this pattern. CAWI carries it into the weights, even though each weight has the same uniform distribution in both sampling schemes.</p>
       </figcaption>
       <div class="draws">
         <div>
@@ -274,13 +341,15 @@ description: "My research lies at the intersection of optimization, efficient le
       </div>
       <p class="method-note">The fitted Gaussian copula has a correlation parameter of 0.84. Each panel shows 96 simulated pairs.</p>
       <a class="article-link" href="https://proceedings.mlr.press/v300/akhtar26a.html">CAWI, AISTATS 2026 <svg class="ico" aria-hidden="true"><use href="#ext"/></svg></a>
+      <a class="article-link" href="https://github.com/mtanveer1/CAWI">CAWI code <svg class="ico" aria-hidden="true"><use href="#ext"/></svg></a>
     </figure>
-    <div class="study note">
-      <h3>Choosing a copula</h3>
+    <details class="research-note">
+      <summary>How did CAWI compare with independent initialization? <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></summary>
       <div class="prose">
-        <p>Across 83 classification datasets, mean test accuracy was 78.08% with independent initialization and 79.35% with the best CAWI variant on each dataset. <a href="https://arxiv.org/pdf/2605.12580#page=9">Table 5</a> uses test accuracy to identify that best variant retrospectively. For a new dataset, the choice of copula would need to be made on training or validation data.</p>
-        <div class="paper-links"><a href="https://github.com/mtanveer1/CAWI">CAWI code <svg class="ico" aria-hidden="true"><use href="#ext"/></svg></a><a href="/publications/">All publications <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a></div>
+        <p>Across 83 classification datasets, mean test accuracy was 78.08% with independent initialization and 79.35% with the best CAWI variant on each dataset. The best variant varied across datasets.</p>
+        <p>The comparison in <a href="https://arxiv.org/pdf/2605.12580#page=9">Table 5</a> selects the best variant retrospectively using test accuracy. For a new dataset, we would have to choose the copula using training or validation data.</p>
       </div>
-    </div>
+    </details>
   </section>
+  <div class="research-end"><a class="more" href="/publications/">All publications <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a></div>
 </div>
