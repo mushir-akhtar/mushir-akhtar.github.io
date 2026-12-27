@@ -132,21 +132,22 @@ if(qs('#papers')){
     })
   });
 }
-if(qs('#solar-example')){
-  // Schematic traces only. The output series stays fixed in both examples.
-  const sun=qs('#sunlight'), steady=sun.getAttribute('d');
-  const falling='M5 113 42 114 66 112 110 113 140 114 177 112 203 113 216 113 228 133 258 134 289 132 350 134 397 133 451 134';
-  const explanation=qs('#interpretation'), description=qs('#pv-desc');
-  const originalText=explanation.textContent, originalDesc=description.textContent;
+const solar=qs('#solar-example');
+if(solar){
+  // Only the irradiance readings change. Missing measurements leave a gap.
+  const controls=qs('.condition',solar);
+  const readings=many('.trace [data-sun]',solar);
+  const explanations=many('#interpretation [data-sun]',solar);
   function showCondition(){
-    const drops=qs('input[name="sun"]:checked').value==='falling';
-    sun.setAttribute('d',drops?falling:steady);
-    description.textContent=drops?'Power and irradiance fall together.':originalDesc;
-    explanation.textContent=drops?'The fall in sunlight could explain the loss of power. A drop in output alone would be weak evidence for an equipment fault.':originalText;
+    const choice=qs('input:checked',controls).value;
+    readings.forEach(node=>node.toggleAttribute('hidden',node.dataset.sun!==choice));
+    // Keep the height of the longest explanation so the next section stays in place.
+    explanations.forEach(node=>node.setAttribute('aria-hidden',String(node.dataset.sun!==choice)));
   }
-  many('input[name="sun"]').forEach(radio=>radio.addEventListener('change',showCondition));
+  controls.addEventListener('change',showCondition);
   window.addEventListener('pageshow',showCondition);
   showCondition();
+  controls.hidden=false;
 }
 if(qs('#route-results')){
   // Table 2 of SAGE-CP. Column pairs give global and route-specific calibration.
