@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if page.url == "/" %}Dr. Mushir Akhtar | Machine Learning Researcher at HBKU{% else %}{{ page.title | escape }} | Dr. Mushir Akhtar{% endif %}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  {% if page.url == "/404.html" %}<meta name="robots" content="noindex">{% endif %}
+  <meta name="author" content="Mushir Akhtar">
+  <link rel="canonical" href="https://mushir-akhtar.github.io{{ page.url }}">
+  <meta property="og:title" content="{{ page.title | escape }} | Dr. Mushir Akhtar">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="https://mushir-akhtar.github.io{{ page.url }}">
+  <meta property="og:image" content="https://mushir-akhtar.github.io/images/mushir-akhtar.jpeg">
+  <meta property="og:image:width" content="466">
+  <meta property="og:image:height" content="445">
+  <meta property="og:image:alt" content="Dr. Mushir Akhtar">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add('js');
+    try {if(localStorage.getItem('ma-palette')==='night')document.documentElement.dataset.theme='night';} catch(e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/profile.css">
+  <script src="/assets/profile.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org", "@type":"Person", "name":"Mushir Akhtar", "honorificPrefix":"Dr.",
+      "url":"https://mushir-akhtar.github.io/", "image":"https://mushir-akhtar.github.io/images/mushir-akhtar.jpeg",
+      "jobTitle":"Postdoctoral Research Fellow", "affiliation":{"@type":"CollegeOrUniversity","name":"Hamad Bin Khalifa University"},
+      "alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Indore"},{"@type":"CollegeOrUniversity","name":"Chaudhary Charan Singh University"}],
+      "knowsAbout":["Machine learning","Foundation models for industrial fault detection and diagnosis","Uncertainty quantification","Vision-language model efficiency and reliability","Robust machine learning"],
+      "sameAs":["https://scholar.google.com/citations?user=pNAMkP8AAAAJ","https://www.linkedin.com/in/mushir-akhtar-phd-b1a78b2a3/"]
+    }
+  </script>
+</head>
+<body data-route="{{ page.url }}">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 8 12 3l11 5-11 5L1 8Zm4 2v7q7 6 14 0v-7m3-1v7"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2ZM5 10v9h3v-9Zm1.5-5.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM10 10v9h3v-5c0-2.6 3-2.6 3 0v5h3v-5.8c0-4.1-4.4-4.6-6-2V10Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="/" class="brand"><img src="/assets/mark.svg" width="37" height="37" alt="">Dr. Mushir Akhtar</a>
+      <nav id="menu" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/publications/">Publications</a>
+        <details class="submenu">
+          <summary>Academic record <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></summary>
+          <div>
+            <a href="/academic-background/#experience">Experience</a>
+            <a href="/academic-background/#education">Education</a>
+            <a href="/awards/">Awards &amp; honors</a>
+            <a href="/teaching-talks/#teaching">Teaching</a>
+            <a href="/teaching-talks/#talks">Talks &amp; posters</a>
+            <a href="/professional-service/">Professional service</a>
+            <a href="/professional-service/#mentoring">Research mentoring</a>
+          </div>
+        </details>
+        <a href="/news/">News<span class="nav-tail"> &amp; events</span></a>
+        <a href="/contact/" class="contact-btn">Contact <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
+      </nav>
+      <div class="controls">
+        <button class="theme" aria-label="Toggle dark theme" aria-pressed="false" title="Toggle dark theme"><svg class="ico" aria-hidden="true"><use href="#moon"/></svg></button>
+        <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    {% if page.url != "/" %}<div class="wrap content"><header class="intro{% if page.show_intro_text == false %} concise{% endif %}"><span class="eyebrow">{{ page.kicker | escape }}</span><h1>{{ page.title | escape }}</h1>{% unless page.show_intro_text == false %}<p>{{ page.description | escape }}</p>{% endunless %}</header>{% endif %}
+    {{ content }}
+    {% if page.url != "/" %}</div>{% endif %}
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      {% unless page.url == "/contact/" %}
+      <div class="foot-top">
+        <div class="office">
+          <div class="label"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg> Office</div>
+          <address>
+            <strong>Dr. Mushir Akhtar</strong>
+            <span>Postdoctoral Research Fellow</span>
+            <span>339-B, Manufactury Building, Education City, Doha, Qatar</span>
+          </address>
+        </div>
+        <div class="foot-links">
+          <a href="/#biography">Biography</a><a href="/research/">Research projects</a><a href="/publications/">Publications</a><a href="/news/">News &amp; events</a>
+        </div>
+        <div class="foot-links">
+          <a href="/academic-background/">Experience &amp; education</a><a href="/awards/">Awards &amp; honors</a><a href="/teaching-talks/">Teaching &amp; talks</a><a href="/professional-service/">Professional service</a>
+        </div>
+        <div class="foot-links contact-links">
+          <a href="mailto:makhtar@hbku.edu.qa">makhtar@hbku.edu.qa</a>
+          <a href="mailto:mushirakhtar.ml@gmail.com">mushirakhtar.ml@gmail.com</a>
+          <a href="/contact/">Contact &amp; profiles <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+      {% endunless %}
+      <div class="foot-base"><span>© <span id="year">2026</span> Dr. Mushir Akhtar</span><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
