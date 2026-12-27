@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Mushir Akhtar"
 title_separator          : "-"
 name                     : &name "Mushir Akhtar"
-description              : &description "Department of Mathematics, Indian Institute of Technology Indore, India"
+description              : &description "Dr. Mushir Akhtar, postdoctoral research fellow at Hamad Bin Khalifa University, Qatar. Foundation models for industrial fault detection and diagnosis, efficient and reliable vision-language models, and robust learning."
 url                      : "https://mushir-akhtar.github.io"
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -23,22 +23,20 @@ repository               : "mushir-akhtar/mushir-akhtar.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "mushir-akhtar.jpeg"
   name             : "Mushir Akhtar"
-  bio              : "PhD Candidate (Mathematics–Machine Learning), Indian Institute of Technology Indore, India."
+  bio              : "Postdoctoral Research Fellow, College of Science and Engineering, HBKU, Qatar."
   location         : 
-  employer         : "Indian Institute of Technology Indore, India"
+  employer         : "Hamad Bin Khalifa University, Qatar"
   email            : "mushirakhtar.ml@gmail.com"
   googlescholar    : "https://scholar.google.com/citations?user=pNAMkP8AAAAJ&hl=en"
-  orcid            : "https://orcid.org/0000-0002-5276-6935"
-  linkedin         : "mushir-akhtar-b1a78b2a3"
+  linkedin         : "mushir-akhtar-phd-b1a78b2a3"
 # Academic websites
 academia         :
 arxiv            :
 googlescholar    : "https://scholar.google.com/citations?user=pNAMkP8AAAAJ&hl=en"
 inspire-hep      :
 impactstory      :
-orcid            : "https://orcid.org/0000-0002-5276-6935"
 semantic         :
 ssrn             :
 pubmed           :
@@ -47,13 +45,12 @@ scopus           :
 zotero           :
 
 
-  # Repositories and software development
-  bitbucket        : # Username - Update with your username on the site
-  codepen          : # Username
-  dribbble         : # Username
-  github           : "academicpages"
-  kaggle           : # Username  
-  stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
+# Repositories and software development
+bitbucket        : # Username - Update with your username on the site
+codepen          : # Username
+dribbble         : # Username
+kaggle           : # Username
+stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")
 
 # Social media
 artstation       :
@@ -66,7 +63,7 @@ google_plus      :
 keybase          :
 instagram        :
 lastfm           :
-linkedin         : "mushir-akhtar-b1a78b2a3"
+linkedin         : "mushir-akhtar-phd-b1a78b2a3"
 mastodon         :
 medium           :
 pinterest        :
@@ -164,8 +161,50 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
+  # Archive of template examples and development files
+  - _posts
+  - _portfolio
+  - _teaching
+  - _talks
+  - _publications
+  - _drafts
+  - talkmap
+  - markdown_generator
+  - scripts
+  - files/Mushir_Akhtar_CV.pdf
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - files/slides1.pdf
+  - files/slides2.pdf
+  - files/slides3.pdf
+  - assets/test.txt
+  - assets/scholar_badges
+  - images/bio-photo.jpg
+  - images/bio-photo-2.jpg
+  - images/profile.png
+  - images/old-pic.png
+  - files/bibtex1.bib
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - talkmap.py
+  - CONTRIBUTING.md
+  - README.md
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/cv-json.md
+  - _pages/cv.md
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/sitemap.md
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/terms.md
+  - _pages/year-archive.html
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
