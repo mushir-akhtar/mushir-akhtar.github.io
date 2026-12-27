@@ -3,7 +3,7 @@ layout: profile
 title: Research
 permalink: /research/
 kicker: Machine learning
-description: "At HBKU, I study how to distinguish equipment faults from ordinary changes in operating conditions. In parallel, I investigate when a vision–language ensemble can stop after one model and still give reliable predictions. My doctoral work at IIT Indore focused on learning from noisy data and training neural networks without backpropagation."
+description: "My research lies at the intersection of optimization, efficient learning, and trustworthy AI. I am particularly interested in developing learning algorithms that are robust to data uncertainty, computationally efficient, and capable of providing reliable predictions with meaningful explanations. My research spans kernel methods, randomized neural networks, vision–language models, and time-series foundation models, with an emphasis on the mathematical principles underlying learning, generalization, and uncertainty quantification."
 ---
 <div class="research">
   <div class="contents research-nav" aria-label="Research topics" role="navigation">
